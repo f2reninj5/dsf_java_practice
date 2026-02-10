@@ -54,17 +54,20 @@ public class Test {
         );
     }
 
+    private static void testAverage() {
+        test(
+                "average",
+                Practice.average(new int[]{2, 4, 6}) == 12.0 / 3 &&
+                        Practice.average(new int[]{-1, -10, 3, 5, -3}) == -6.0 / 5 &&
+                        Practice.average(new int[]{2, 3, 5}) == 10.0 / 3
+        );
+    }
+
     public static void main(String[] args) {
         testTriangular();
         testCountOccurrences();
+        testAverage();
 
-//        ArrayList<String> words = new ArrayList<>();
-//        words.add("a");
-//        words.add("b");
-//        words.add("a");
-//        test("countOccurrences",
-//                Practice.countOccurrences(words, "a") == 2);
-//
 //        ArrayList<Integer> nums = new ArrayList<>();
 //        nums.add(1);
 //        nums.add(2);
@@ -76,9 +79,6 @@ public class Test {
 //
 //        test("removeDuplicates",
 //                unique.size() == 3 && unique.contains(2));
-//
-//        test("average",
-//                Practice.average(new int[]{2, 4, 6}) == 4.0);
 //
 //        HashMap<Integer, String> map = new HashMap<>();
 //        map.put(1, "Alex");
