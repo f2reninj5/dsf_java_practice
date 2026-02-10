@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 
 public class Test {
     private static void test(String name, boolean passed) {
@@ -27,18 +29,7 @@ public class Test {
     }
 
     private static void testCountOccurrences() {
-        ArrayList<String> words = new ArrayList<>();
-        words.add("a");
-        words.add("b");
-        words.add("a");
-        words.add("c");
-        words.add("b");
-        words.add("a");
-        words.add("c");
-        words.add("b");
-        words.add("a");
-        words.add("a");
-        words.add("a");
+        ArrayList<String> words = new ArrayList<>(Arrays.asList("a", "b", "a", "c", "b", "a", "c", "b", "a", "a", "a"));
 
         test("countOccurrences1", Practice.countOccurrences(words, "a") == 6);
         test("countOccurrences2", Practice.countOccurrences(words, "b") == 3);
@@ -84,26 +75,28 @@ public class Test {
     }
 
     private static void testRemoveDuplicates() {
-        ArrayList<Integer> input = new ArrayList<>();
-        input.add(4);
-        input.add(1);
-        input.add(2);
-        input.add(1);
-        input.add(1);
-        input.add(2);
-        input.add(1);
-        input.add(3);
-        input.add(3);
-
+        ArrayList<Integer> input = new ArrayList<>(Arrays.asList(4, 1, 2, 1, 1, 2, 1, 3, 3));
         ArrayList<Integer> output = Practice.removeDuplicates(input);
-
-        ArrayList<Integer> correctOutput = new ArrayList<>();
-        correctOutput.add(4);
-        correctOutput.add(1);
-        correctOutput.add(2);
-        correctOutput.add(3);
+        ArrayList<Integer> correctOutput = new ArrayList<>(Arrays.asList(4, 1, 2, 3));
 
         test("removeDuplicates1", output != null && output.equals(correctOutput));
+
+        System.out.println();
+    }
+
+    private static void testEvensUpTo() {
+        ArrayList<Integer> output1 = Practice.evensUpTo(10);
+        ArrayList<Integer> correctOutput1 = new ArrayList<>(Arrays.asList(2, 4, 6, 8, 10));
+
+        ArrayList<Integer> output2 = Practice.evensUpTo(1);
+        ArrayList<Integer> correctOutput2 = new ArrayList<>();
+
+        ArrayList<Integer> output3 = Practice.evensUpTo(2);
+        ArrayList<Integer> correctOutput3 = new ArrayList<>(List.of(2));
+
+        test("evensUpTo1", output1 != null && output1.equals(correctOutput1));
+        test("evensUpTo2", output2 != null && output2.equals(correctOutput2));
+        test("evensUpTo3", output3 != null && output3.equals(correctOutput3));
 
         System.out.println();
     }
@@ -115,22 +108,6 @@ public class Test {
         testContainsName();
         testSafeParse();
         testRemoveDuplicates();
-
-//
-//        test("safeParse valid",
-//                Practice.safeParse("123") == 123);
-//
-//        test("safeParse invalid",
-//                Practice.safeParse("abc") == null);
-//
-//        ArrayList<Integer> evens =
-//                Practice.evensUpTo(6);
-//
-//        test("evensUpTo",
-//                evens.equals(
-//                        Arrays.asList(2, 4, 6)
-//                ));
-//
-//        System.out.println("\nDone.");
+        testEvensUpTo();
     }
 }
