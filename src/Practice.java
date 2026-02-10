@@ -54,19 +54,19 @@ public class Practice {
         return false;
     }
 
-    // 5. Return a list with duplicate entries removed
-    // ["a", "b", "a"] with duplicates removed is ["a", "b"]
-
-    public static ArrayList<Integer> removeDuplicates(ArrayList<Integer> list) {
-        // TODO
-        return null;
-    }
-
-    // 6. Safely convert String to Integer (return null if invalid)
+    // 5. Safely convert String to Integer (return null if invalid)
     // "12" becomes 12
     // "abc" becomes null
 
     public static Integer safeParse(String s) {
+        // TODO
+        return null;
+    }
+
+    // 6. Return a list with duplicate entries removed
+    // ["a", "b", "a"] with duplicates removed is ["a", "b"]
+
+    public static ArrayList<Integer> removeDuplicates(ArrayList<Integer> list) {
         // TODO
         return null;
     }

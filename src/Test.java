@@ -67,23 +67,55 @@ public class Test {
         System.out.println();
     }
 
+    private static void testSafeParse() {
+        Integer i1 = Practice.safeParse("123");
+        Integer i2 = Practice.safeParse("abc");
+        Integer i3 = Practice.safeParse("123.45");
+        Integer i4 = Practice.safeParse("123,45");
+        Integer i5 = Practice.safeParse("-498321");
+
+        test("safeParse1", i1 != null && i1 == 123);
+        test("safeParse2", i2 == null);
+        test("safeParse3", i3 == null);
+        test("safeParse4", i4 == null);
+        test("safeParse5", i5 != null && i5 == -498321);
+
+        System.out.println();
+    }
+
+    private static void testRemoveDuplicates() {
+        ArrayList<Integer> input = new ArrayList<>();
+        input.add(4);
+        input.add(1);
+        input.add(2);
+        input.add(1);
+        input.add(1);
+        input.add(2);
+        input.add(1);
+        input.add(3);
+        input.add(3);
+
+        ArrayList<Integer> output = Practice.removeDuplicates(input);
+
+        ArrayList<Integer> correctOutput = new ArrayList<>();
+        correctOutput.add(4);
+        correctOutput.add(1);
+        correctOutput.add(2);
+        correctOutput.add(3);
+
+        test("removeDuplicates1", output != null && output.equals(correctOutput));
+
+        System.out.println();
+    }
+
     public static void main(String[] args) {
         testTriangular();
         testCountOccurrences();
         testAverage();
         testContainsName();
+        testSafeParse();
+        testRemoveDuplicates();
 
-//        ArrayList<Integer> nums = new ArrayList<>();
-//        nums.add(1);
-//        nums.add(2);
-//        nums.add(1);
-//        nums.add(3);
-//
-//        ArrayList<Integer> unique =
-//                Practice.removeDuplicates(nums);
-//
-//        test("removeDuplicates",
-//                unique.size() == 3 && unique.contains(2));
 //
 //        test("safeParse valid",
 //                Practice.safeParse("123") == 123);
