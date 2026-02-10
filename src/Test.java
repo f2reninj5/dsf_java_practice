@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Test {
     private static void test(String name, boolean passed) {
         if (passed) {
@@ -30,12 +32,32 @@ public class Test {
         );
     }
 
+    private static void testCountOccurrences() {
+        ArrayList<String> words = new ArrayList<>();
+        words.add("a");
+        words.add("b");
+        words.add("a");
+        words.add("c");
+        words.add("b");
+        words.add("a");
+        words.add("c");
+        words.add("b");
+        words.add("a");
+        words.add("a");
+        words.add("a");
+
+        test(
+                "countOccurrences",
+                Practice.countOccurrences(words, "a") == 6 &&
+                        Practice.countOccurrences(words, "b") == 3 &&
+                        Practice.countOccurrences(words, "c") == 2
+        );
+    }
+
     public static void main(String[] args) {
         testTriangular();
+        testCountOccurrences();
 
-//        test("sumUpTo", Practice.triangularFor(5) == 15);
-//        test("lastElement", Practice.lastElement(new int[]{1, 2, 3}) == 3);
-//
 //        ArrayList<String> words = new ArrayList<>();
 //        words.add("a");
 //        words.add("b");
